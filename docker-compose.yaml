@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  python:
+    build: ./python-service
+    container_name: ai-video-python
+    env_file:
+      - .env
+    volumes:
+      - ./Outputs:/app/Outputs
+    ports:
+      - "8000:8000"
+
+  node:
+    build: ./node-backend
+    container_name: ai-video-node
+    ports:
+      - "4000:4000"
+    environment:
+      PYTHON_API_URL: http://python:8000
+    volumes:
+      - ./Outputs:/app/Outputs
+    depends_on:
+      - python

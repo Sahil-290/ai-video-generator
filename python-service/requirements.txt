@@ -1,0 +1,8 @@
+pillow
+huggingface_hub
+python-dotenv
+moviepy
+gtts
+openai
+fastapi
+uvicorn
